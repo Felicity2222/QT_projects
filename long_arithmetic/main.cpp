@@ -6,7 +6,9 @@
 #include <QPushButton>
 #include <QLabel>
 #include <QVector>
-
+#include <QRegularExpressionValidator>
+#include <QTabWidget>
+#include <QGroupBox>
 
 static QString strip(const QString &s)
 {
@@ -15,7 +17,6 @@ static QString strip(const QString &s)
     return r.isEmpty() ? "0" : r;
 }
 
-// |a| + |b|
 static QString addAbs(QString a, QString b)
 {
     if (a.size() < b.size()) std::swap(a, b);
@@ -33,7 +34,6 @@ static QString addAbs(QString a, QString b)
     return strip(res);
 }
 
-// |a| - |b|, a >= b
 static QString subAbs(QString a, QString b)
 {
     int diff = a.size() - b.size();
@@ -49,14 +49,12 @@ static QString subAbs(QString a, QString b)
     return strip(res);
 }
 
-// сравнение модулей
 static int cmpAbs(const QString &a, const QString &b)
 {
     if (a.size() != b.size()) return a.size() < b.size() ? -1 : 1;
     if (a == b) return 0;
     return a < b ? -1 : 1;
 }
-
 
 static void split(const QString &s, bool &neg, QString &ip, QString &fp)
 {
@@ -85,15 +83,12 @@ static QString add(QString A, QString B)
     split(A, na, ia, fa);
     split(B, nb, ib, fb);
 
-
     int flen = qMax(fa.size(), fb.size());
     fa = fa.leftJustified(flen, '0');
     fb = fb.leftJustified(flen, '0');
 
-
     QString a = strip(ia + fa);
     QString b = strip(ib + fb);
-
 
     QString r;
     bool neg;
@@ -111,7 +106,6 @@ static QString add(QString A, QString B)
             neg = nb;
         }
     }
-
 
     QString ri, rf;
     if (flen > 0) {
@@ -191,9 +185,6 @@ static QString div(QString A, QString B)
     return join(na != nb, res.section('.', 0, 0), res.section('.', 1));
 }
 
-//Предикат поворота
-
-// Знак числа: -1, 0, +1
 static int signOf(const QString &s)
 {
     bool neg; QString ip, fp;
@@ -202,131 +193,191 @@ static int signOf(const QString &s)
     return neg ? -1 : 1;
 }
 
-
-static int turn(const QString &Ax, const QString &Ay,
-                const QString &Bx, const QString &By,
-                const QString &Cx, const QString &Cy)
-{
-    QString t1 = mul(sub(Bx, Ax), sub(Cy, Ay));
-    QString t2 = mul(sub(By, Ay), sub(Cx, Ax));
-    QString d  = sub(t1, t2);
-    return signOf(d);
-}
-
-
-static QString turnText(int t)
-{
-    if (t > 0) return "слева";
-    if (t < 0) return "справа";
-    return "на прямой";
-}
-
-
-
-class TurnWindow : public QWidget
+class PredicateWindow : public QWidget
 {
 public:
-    TurnWindow(QWidget *parent = nullptr) : QWidget(parent)
+    PredicateWindow(QWidget *parent = nullptr) : QWidget(parent)
     {
-        setWindowTitle("Предикат");
-        QVBoxLayout *v = new QVBoxLayout(this);
+        setWindowTitle("Длинная арифметика");
+        QVBoxLayout *mainLayout = new QVBoxLayout(this);
 
-        // Точка A
-        QHBoxLayout *rowA = new QHBoxLayout;
-        QLineEdit *ax = new QLineEdit; ax->setPlaceholderText("Ax");
-        QLineEdit *ay = new QLineEdit; ay->setPlaceholderText("Ay");
-        rowA->addWidget(new QLabel("A:")); rowA->addWidget(ax); rowA->addWidget(ay);
+        QTabWidget *tabs = new QTabWidget(this);
+        mainLayout->addWidget(tabs);
 
-        // Точка B
-        QHBoxLayout *rowB = new QHBoxLayout;
-        QLineEdit *bx = new QLineEdit; bx->setPlaceholderText("Bx");
-        QLineEdit *by = new QLineEdit; by->setPlaceholderText("By");
-        rowB->addWidget(new QLabel("B:")); rowB->addWidget(bx); rowB->addWidget(by);
+        QWidget *tabCalc = new QWidget;
+        QVBoxLayout *vCalc = new QVBoxLayout(tabCalc);
 
-        // Точка C
-        QHBoxLayout *rowC = new QHBoxLayout;
-        QLineEdit *cx = new QLineEdit; cx->setPlaceholderText("Cx");
-        QLineEdit *cy = new QLineEdit; cy->setPlaceholderText("Cy");
-        rowC->addWidget(new QLabel("C:")); rowC->addWidget(cx); rowC->addWidget(cy);
+        QLineEdit *c_a = new QLineEdit; c_a->setPlaceholderText("Первое число");
+        QLineEdit *c_b = new QLineEdit; c_b->setPlaceholderText("Второе число");
+        QLabel *c_res = new QLabel("Результат:");
+        c_res->setStyleSheet("font-weight: bold; color: darkblue; margin-top: 10px;");
+        c_res->setWordWrap(true);
 
-        QLabel *res = new QLabel("Результат:");
-        res->setWordWrap(true);
-        res->setTextInteractionFlags(Qt::TextSelectableByMouse);
+        QHBoxLayout *c_btns = new QHBoxLayout;
+        QPushButton *btnAdd = new QPushButton("+");
+        QPushButton *btnSub = new QPushButton("-");
+        QPushButton *btnMul = new QPushButton("×");
+        QPushButton *btnDiv = new QPushButton("÷");
+        c_btns->addWidget(btnAdd); c_btns->addWidget(btnSub);
+        c_btns->addWidget(btnMul); c_btns->addWidget(btnDiv);
 
-        QPushButton *btn = new QPushButton("Определить положение C");
+        vCalc->addWidget(c_a);
+        vCalc->addWidget(c_b);
+        vCalc->addLayout(c_btns);
+        vCalc->addWidget(c_res);
+        vCalc->addStretch();
 
-        v->addLayout(rowA);
-        v->addLayout(rowB);
-        v->addLayout(rowC);
-        v->addWidget(btn);
-        v->addWidget(res);
+        QObject::connect(btnAdd, &QPushButton::clicked, [=]{ c_res->setText("Результат: " + add(c_a->text(), c_b->text())); });
+        QObject::connect(btnSub, &QPushButton::clicked, [=]{ c_res->setText("Результат: " + sub(c_a->text(), c_b->text())); });
+        QObject::connect(btnMul, &QPushButton::clicked, [=]{ c_res->setText("Результат: " + mul(c_a->text(), c_b->text())); });
+        QObject::connect(btnDiv, &QPushButton::clicked, [=]{ c_res->setText("Результат: " + div(c_a->text(), c_b->text())); });
 
-        QObject::connect(btn, &QPushButton::clicked, [=]{
-            // Простейшая валидация: поля не должны быть пустыми
-            if (ax->text().trimmed().isEmpty() || ay->text().trimmed().isEmpty() ||
-                bx->text().trimmed().isEmpty() || by->text().trimmed().isEmpty() ||
-                cx->text().trimmed().isEmpty() || cy->text().trimmed().isEmpty())
-            {
-                res->setText("Результат: заполните все шесть координат");
+        tabs->addTab(tabCalc, "Калькулятор (Длинная арифметика)");
+
+        QWidget *tabDouble = new QWidget;
+        QVBoxLayout *vDouble = new QVBoxLayout(tabDouble);
+
+        QLineEdit *d_ax = new QLineEdit; d_ax->setPlaceholderText("Ax");
+        QLineEdit *d_ay = new QLineEdit; d_ay->setPlaceholderText("Ay");
+        QLineEdit *d_bx = new QLineEdit; d_bx->setPlaceholderText("Bx");
+        QLineEdit *d_by = new QLineEdit; d_by->setPlaceholderText("By");
+        QLineEdit *d_px = new QLineEdit; d_px->setPlaceholderText("Px");
+        QLineEdit *d_py = new QLineEdit; d_py->setPlaceholderText("Py");
+
+        QHBoxLayout *d_row1 = new QHBoxLayout; d_row1->addWidget(new QLabel("A:")); d_row1->addWidget(d_ax); d_row1->addWidget(d_ay);
+        QHBoxLayout *d_row2 = new QHBoxLayout; d_row2->addWidget(new QLabel("B:")); d_row2->addWidget(d_bx); d_row2->addWidget(d_by);
+        QHBoxLayout *d_row3 = new QHBoxLayout; d_row3->addWidget(new QLabel("P:")); d_row3->addWidget(d_px); d_row3->addWidget(d_py);
+
+        QPushButton *d_btnCalc = new QPushButton("Вычислить");
+        QPushButton *d_btnExample = new QPushButton("Загрузить пример (10^19)");
+
+        QLabel *d_res = new QLabel("Результат ");
+        d_res->setStyleSheet("font-weight: bold; color: darkred;");
+        d_res->setWordWrap(true);
+
+        vDouble->addLayout(d_row1);
+        vDouble->addLayout(d_row2);
+        vDouble->addLayout(d_row3);
+        vDouble->addWidget(d_btnCalc);
+        vDouble->addWidget(d_btnExample);
+        vDouble->addWidget(d_res);
+        vDouble->addStretch();
+
+        QWidget *tabLong = new QWidget;
+        QVBoxLayout *vLong = new QVBoxLayout(tabLong);
+
+        QLineEdit *l_ax = new QLineEdit; l_ax->setPlaceholderText("Ax");
+        QLineEdit *l_ay = new QLineEdit; l_ay->setPlaceholderText("Ay");
+        QLineEdit *l_bx = new QLineEdit; l_bx->setPlaceholderText("Bx");
+        QLineEdit *l_by = new QLineEdit; l_by->setPlaceholderText("By");
+        QLineEdit *l_px = new QLineEdit; l_px->setPlaceholderText("Px");
+        QLineEdit *l_py = new QLineEdit; l_py->setPlaceholderText("Py");
+
+        QHBoxLayout *l_row1 = new QHBoxLayout; l_row1->addWidget(new QLabel("A:")); l_row1->addWidget(l_ax); l_row1->addWidget(l_ay);
+        QHBoxLayout *l_row2 = new QHBoxLayout; l_row2->addWidget(new QLabel("B:")); l_row2->addWidget(l_bx); l_row2->addWidget(l_by);
+        QHBoxLayout *l_row3 = new QHBoxLayout; l_row3->addWidget(new QLabel("P:")); l_row3->addWidget(l_px); l_row3->addWidget(l_py);
+
+        QPushButton *l_btnCalc = new QPushButton("Вычислить (длинная арифметика)");
+        QPushButton *l_btnExample = new QPushButton("Загрузить пример (10^19)");
+        QPushButton *l_btnBadInput = new QPushButton("Загрузить неверный ввод");
+
+        QLabel *l_res = new QLabel("Результат длинной арифметики:");
+        l_res->setStyleSheet("font-weight: bold; color: darkgreen;");
+        l_res->setWordWrap(true);
+
+        vLong->addLayout(l_row1);
+        vLong->addLayout(l_row2);
+        vLong->addLayout(l_row3);
+        vLong->addWidget(l_btnCalc);
+        vLong->addWidget(l_btnExample);
+        vLong->addWidget(l_btnBadInput);
+        vLong->addWidget(l_res);
+        vLong->addStretch();
+
+        tabs->addTab(tabDouble, "Обычный предикат");
+        tabs->addTab(tabLong, "Длинная арифметика предикат");
+
+        QObject::connect(d_btnCalc, &QPushButton::clicked, [=]{
+            double ax = d_ax->text().toDouble();
+            double ay = d_ay->text().toDouble();
+            double bx = d_bx->text().toDouble();
+            double by = d_by->text().toDouble();
+            double px = d_px->text().toDouble();
+            double py = d_py->text().toDouble();
+
+            double t1 = (px - ax) * (by - ay);
+            double t2 = (py - ay) * (bx - ax);
+            double cross = t1 - t2;
+
+            QString posStr;
+            if (cross > 1e-9) posStr = "слева от прямой AB";
+            else if (cross < -1e-9) posStr = "справа от прямой AB";
+            else posStr = "НА ПРЯМОЙ (ОШИБКА: double потерял точность)";
+
+            d_res->setText(QString("Векторное произведение: %1\nТочка P находится %2.").arg(cross, 0, 'g', 15).arg(posStr));
+        });
+
+        QObject::connect(d_btnExample, &QPushButton::clicked, [=]{
+            d_ax->setText("10000000000000000000"); d_ay->setText("10000000000000000000");
+            d_bx->setText("10000000000000000001"); d_by->setText("10000000000000000001");
+            d_px->setText("20000000000000000000"); d_py->setText("20000000000000000001");
+            d_btnCalc->click();
+        });
+
+        auto l_doCalc = [=](){
+            if (l_ax->text().isEmpty() || l_ay->text().isEmpty() ||
+                l_bx->text().isEmpty() || l_by->text().isEmpty() ||
+                l_px->text().isEmpty() || l_py->text().isEmpty()) {
+                l_res->setText("Заполните все поля!");
                 return;
             }
 
-            // Вычисляем векторное произведение (длинная арифметика)
-            QString t1 = mul(sub(bx->text(), ax->text()), sub(cy->text(), ay->text()));
-            QString t2 = mul(sub(by->text(), ay->text()), sub(cx->text(), ax->text()));
+            QRegularExpression rx("^[+-]?[0-9]*\\.?[0-9]*$");
+            if (!rx.match(l_ax->text()).hasMatch() || !rx.match(l_ay->text()).hasMatch() ||
+                !rx.match(l_bx->text()).hasMatch() || !rx.match(l_by->text()).hasMatch() ||
+                !rx.match(l_px->text()).hasMatch() || !rx.match(l_py->text()).hasMatch())
+            {
+                l_res->setText("Ошибка ввода: используйте только цифры, знаки +/-, точку.");
+                return;
+            }
+
+            QString t1 = mul(sub(l_px->text(), l_ax->text()), sub(l_by->text(), l_ay->text()));
+            QString t2 = mul(sub(l_py->text(), l_ay->text()), sub(l_bx->text(), l_ax->text()));
             QString cross = sub(t1, t2);
 
-            int t = signOf(cross);
-            res->setText("Результат: " + cross + " — точка C " + turnText(t));
+            int sign = signOf(cross);
+            QString posStr;
+            if (sign > 0) posStr = "слева от прямой AB";
+            else if (sign < 0) posStr = "справа от прямой AB";
+            else posStr = "на прямой AB";
+
+            l_res->setText(QString("Векторное произведение: %1\nТочка P находится %2.").arg(cross, posStr));
+        };
+
+        QObject::connect(l_btnCalc, &QPushButton::clicked, l_doCalc);
+
+        QObject::connect(l_btnExample, &QPushButton::clicked, [=]{
+            l_ax->setText("10000000000000000000"); l_ay->setText("10000000000000000000");
+            l_bx->setText("10000000000000000001"); l_by->setText("10000000000000000001");
+            l_px->setText("20000000000000000000"); l_py->setText("20000000000000000001");
+            l_doCalc();
         });
 
-        resize(560, 260);
+        QObject::connect(l_btnBadInput, &QPushButton::clicked, [=]{
+            l_ax->setText("abc"); l_ay->setText("1");
+            l_bx->setText("2"); l_by->setText("2");
+            l_px->setText("1"); l_py->setText("1");
+            l_doCalc();
+        });
+
+        resize(800, 600);
     }
 };
-
 
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
-
-    QWidget w;
-    w.setWindowTitle("Длинная арифметика");
-    QVBoxLayout *v = new QVBoxLayout(&w);
-
-    QLineEdit *a = new QLineEdit; a->setPlaceholderText("Первое число");
-    QLineEdit *b = new QLineEdit; b->setPlaceholderText("Второе число");
-    QLabel *res = new QLabel("Результат:");
-    res->setWordWrap(true);
-    res->setTextInteractionFlags(Qt::TextSelectableByMouse);
-
-    QHBoxLayout *h = new QHBoxLayout;
-    QPushButton *bAdd = new QPushButton("+");
-    QPushButton *bSub = new QPushButton("−");
-    QPushButton *bMul = new QPushButton("×");
-    QPushButton *bDiv = new QPushButton("÷");
-    h->addWidget(bAdd); h->addWidget(bSub);
-    h->addWidget(bMul); h->addWidget(bDiv);
-
-    v->addWidget(a); v->addWidget(b); v->addLayout(h); v->addWidget(res);
-
-    QObject::connect(bAdd, &QPushButton::clicked, [&]{ res->setText("Результат: " + add(a->text(), b->text())); });
-    QObject::connect(bSub, &QPushButton::clicked, [&]{ res->setText("Результат: " + sub(a->text(), b->text())); });
-    QObject::connect(bMul, &QPushButton::clicked, [&]{ res->setText("Результат: " + mul(a->text(), b->text())); });
-    QObject::connect(bDiv, &QPushButton::clicked, [&]{ res->setText("Результат: " + div(a->text(), b->text())); });
-
-
-    QPushButton *bTurn = new QPushButton("Поворот");
-    h->addWidget(bTurn);
-
-    TurnWindow *tw = new TurnWindow;
-    tw->setAttribute(Qt::WA_DeleteOnClose, false);
-    QObject::connect(bTurn, &QPushButton::clicked, [tw]{
-        tw->show();
-        tw->raise();
-        tw->activateWindow();
-    });
-
-    w.resize(600, 300);
+    PredicateWindow w;
     w.show();
     return app.exec();
 }

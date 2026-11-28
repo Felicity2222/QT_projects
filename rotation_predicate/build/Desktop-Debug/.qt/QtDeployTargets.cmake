@@ -1,0 +1,2 @@
+set(__QT_DEPLOY_TARGET_rotation_predicate_FILE /home/vboxuser/comp_geom/rotation_predicate/build/Desktop-Debug/rotation_predicate)
+set(__QT_DEPLOY_TARGET_rotation_predicate_TYPE EXECUTABLE)

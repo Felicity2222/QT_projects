@@ -63,11 +63,11 @@ CMAKE_BINARY_DIR = /home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug
 # Directory level rules for the build root directory
 
 # The main recursive "all" target.
-all: CMakeFiles/long_arithmetic.dir/all
+all: CMakeFiles/PredicateRotation.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
-codegen: CMakeFiles/long_arithmetic.dir/codegen
+codegen: CMakeFiles/PredicateRotation.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -75,108 +75,107 @@ preinstall:
 .PHONY : preinstall
 
 # The main recursive "clean" target.
-clean: CMakeFiles/long_arithmetic.dir/clean
-clean: CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/clean
-clean: CMakeFiles/long_arithmetic_autogen.dir/clean
+clean: CMakeFiles/PredicateRotation.dir/clean
+clean: CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/clean
+clean: CMakeFiles/PredicateRotation_autogen.dir/clean
 .PHONY : clean
 
 #=============================================================================
-# Target rules for target CMakeFiles/long_arithmetic.dir
+# Target rules for target CMakeFiles/PredicateRotation.dir
 
 # All Build rule for target.
-CMakeFiles/long_arithmetic.dir/all: CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/all
-CMakeFiles/long_arithmetic.dir/all: CMakeFiles/long_arithmetic_autogen.dir/all
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/depend
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles --progress-num=1,2,3,4,5,6 "Built target long_arithmetic"
-.PHONY : CMakeFiles/long_arithmetic.dir/all
+CMakeFiles/PredicateRotation.dir/all: CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/all
+CMakeFiles/PredicateRotation.dir/all: CMakeFiles/PredicateRotation_autogen.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation.dir/build.make CMakeFiles/PredicateRotation.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation.dir/build.make CMakeFiles/PredicateRotation.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles --progress-num=1,2,3,4 "Built target PredicateRotation"
+.PHONY : CMakeFiles/PredicateRotation.dir/all
 
 # Build rule for subdir invocation for target.
-CMakeFiles/long_arithmetic.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles 7
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/long_arithmetic.dir/all
+CMakeFiles/PredicateRotation.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles 5
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/PredicateRotation.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles 0
-.PHONY : CMakeFiles/long_arithmetic.dir/rule
+.PHONY : CMakeFiles/PredicateRotation.dir/rule
 
 # Convenience name for target.
-long_arithmetic: CMakeFiles/long_arithmetic.dir/rule
-.PHONY : long_arithmetic
+PredicateRotation: CMakeFiles/PredicateRotation.dir/rule
+.PHONY : PredicateRotation
 
 # codegen rule for target.
-CMakeFiles/long_arithmetic.dir/codegen: CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/all
-CMakeFiles/long_arithmetic.dir/codegen: CMakeFiles/long_arithmetic_autogen.dir/all
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles --progress-num=1,2,3,4,5,6 "Finished codegen for target long_arithmetic"
-.PHONY : CMakeFiles/long_arithmetic.dir/codegen
+CMakeFiles/PredicateRotation.dir/codegen: CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation.dir/build.make CMakeFiles/PredicateRotation.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles --progress-num=1,2,3,4 "Finished codegen for target PredicateRotation"
+.PHONY : CMakeFiles/PredicateRotation.dir/codegen
 
 # clean rule for target.
-CMakeFiles/long_arithmetic.dir/clean:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/clean
-.PHONY : CMakeFiles/long_arithmetic.dir/clean
+CMakeFiles/PredicateRotation.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation.dir/build.make CMakeFiles/PredicateRotation.dir/clean
+.PHONY : CMakeFiles/PredicateRotation.dir/clean
 
 #=============================================================================
-# Target rules for target CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir
+# Target rules for target CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir
 
 # All Build rule for target.
-CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/all:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/build.make CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/depend
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/build.make CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles --progress-num= "Built target long_arithmetic_autogen_timestamp_deps"
-.PHONY : CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/all
+CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/build.make CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/build.make CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles --progress-num= "Built target PredicateRotation_autogen_timestamp_deps"
+.PHONY : CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/all
 
 # Build rule for subdir invocation for target.
-CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/rule: cmake_check_build_system
+CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/rule: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles 0
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles 0
-.PHONY : CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/rule
+.PHONY : CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/rule
 
 # Convenience name for target.
-long_arithmetic_autogen_timestamp_deps: CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/rule
-.PHONY : long_arithmetic_autogen_timestamp_deps
+PredicateRotation_autogen_timestamp_deps: CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/rule
+.PHONY : PredicateRotation_autogen_timestamp_deps
 
 # codegen rule for target.
-CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/codegen:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/build.make CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles --progress-num= "Finished codegen for target long_arithmetic_autogen_timestamp_deps"
-.PHONY : CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/codegen
+CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/build.make CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles --progress-num= "Finished codegen for target PredicateRotation_autogen_timestamp_deps"
+.PHONY : CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/codegen
 
 # clean rule for target.
-CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/clean:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/build.make CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/clean
-.PHONY : CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/clean
+CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/build.make CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/clean
+.PHONY : CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/clean
 
 #=============================================================================
-# Target rules for target CMakeFiles/long_arithmetic_autogen.dir
+# Target rules for target CMakeFiles/PredicateRotation_autogen.dir
 
 # All Build rule for target.
-CMakeFiles/long_arithmetic_autogen.dir/all: CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/all
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic_autogen.dir/build.make CMakeFiles/long_arithmetic_autogen.dir/depend
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic_autogen.dir/build.make CMakeFiles/long_arithmetic_autogen.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles --progress-num=7 "Built target long_arithmetic_autogen"
-.PHONY : CMakeFiles/long_arithmetic_autogen.dir/all
+CMakeFiles/PredicateRotation_autogen.dir/all: CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation_autogen.dir/build.make CMakeFiles/PredicateRotation_autogen.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation_autogen.dir/build.make CMakeFiles/PredicateRotation_autogen.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles --progress-num=5 "Built target PredicateRotation_autogen"
+.PHONY : CMakeFiles/PredicateRotation_autogen.dir/all
 
 # Build rule for subdir invocation for target.
-CMakeFiles/long_arithmetic_autogen.dir/rule: cmake_check_build_system
+CMakeFiles/PredicateRotation_autogen.dir/rule: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles 1
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/long_arithmetic_autogen.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/PredicateRotation_autogen.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles 0
-.PHONY : CMakeFiles/long_arithmetic_autogen.dir/rule
+.PHONY : CMakeFiles/PredicateRotation_autogen.dir/rule
 
 # Convenience name for target.
-long_arithmetic_autogen: CMakeFiles/long_arithmetic_autogen.dir/rule
-.PHONY : long_arithmetic_autogen
+PredicateRotation_autogen: CMakeFiles/PredicateRotation_autogen.dir/rule
+.PHONY : PredicateRotation_autogen
 
 # codegen rule for target.
-CMakeFiles/long_arithmetic_autogen.dir/codegen: CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/all
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic_autogen.dir/build.make CMakeFiles/long_arithmetic_autogen.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles --progress-num=7 "Finished codegen for target long_arithmetic_autogen"
-.PHONY : CMakeFiles/long_arithmetic_autogen.dir/codegen
+CMakeFiles/PredicateRotation_autogen.dir/codegen: CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation_autogen.dir/build.make CMakeFiles/PredicateRotation_autogen.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles --progress-num=5 "Finished codegen for target PredicateRotation_autogen"
+.PHONY : CMakeFiles/PredicateRotation_autogen.dir/codegen
 
 # clean rule for target.
-CMakeFiles/long_arithmetic_autogen.dir/clean:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic_autogen.dir/build.make CMakeFiles/long_arithmetic_autogen.dir/clean
-.PHONY : CMakeFiles/long_arithmetic_autogen.dir/clean
+CMakeFiles/PredicateRotation_autogen.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation_autogen.dir/build.make CMakeFiles/PredicateRotation_autogen.dir/clean
+.PHONY : CMakeFiles/PredicateRotation_autogen.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

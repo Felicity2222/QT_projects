@@ -529,21 +529,17 @@ CMakeFiles/GrahamParallel.dir/main.cpp.o: /home/vboxuser/comp_geom/project_threa
   /usr/include/x86_64-linux-gnu/qt6/QtConcurrent/qtconcurrenttask.h \
   /usr/include/x86_64-linux-gnu/qt6/QtConcurrent/qtconcurrentthreadengine.h \
   /usr/include/x86_64-linux-gnu/qt6/QtConcurrent/qtconcurrentversion.h \
-  /usr/include/x86_64-linux-gnu/qt6/QtCore/QDateTime \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QDeadlineTimer \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QDebug \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QElapsedTimer \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QFuture \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QHash \
-  /usr/include/x86_64-linux-gnu/qt6/QtCore/QLineF \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QList \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QMap \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QMutex \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QObject \
-  /usr/include/x86_64-linux-gnu/qt6/QtCore/QPair \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QPointF \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QRandomGenerator \
-  /usr/include/x86_64-linux-gnu/qt6/QtCore/QSet \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QString \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QStringList \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QThread \
@@ -1319,6 +1315,8 @@ GrahamParallel: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qtemporarydir.h:
 
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qtdeprecationdefinitions.h:
+
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qtcoreexports.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/tmmintrin.h:
@@ -1376,6 +1374,8 @@ GrahamParallel: /lib64/ld-linux-x86-64.so.2 \
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qset.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qsequentialanimationgroup.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qsemaphore.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/enqcmdintrin.h:
 
@@ -1663,16 +1663,6 @@ GrahamParallel: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QtCoreDepends:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectcleanuphandler.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/QtCore:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/QVector:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/QVariant:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/QThread:
-
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qsharedmemory.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qcommandlineoption.h:
@@ -1766,10 +1756,6 @@ CMakeFiles/GrahamParallel.dir/GrahamParallel_autogen/mocs_compilation.cpp.o:
 /usr/lib/gcc/x86_64-linux-gnu/15/include/uintrintrin.h:
 
 /usr/include/c++/15/optional:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qsemaphore.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/QLineF:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/quuid.h:
 
@@ -1940,10 +1926,6 @@ CMakeFiles/GrahamParallel.dir/GrahamParallel_autogen/mocs_compilation.cpp.o:
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qidentityproxymodel.h:
 
 /usr/include/c++/15/bits/invoke.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qtdeprecationdefinitions.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/QDateTime:
 
 /usr/share/cmake-4.2/Modules/FindOpenGL.cmake:
 
@@ -2118,6 +2100,8 @@ CMakeFiles/GrahamParallel.dir/GrahamParallel_autogen/mocs_compilation.cpp.o:
 /usr/include/c++/15/bits/basic_string.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6DBus/Qt6DBusVersionlessAliasTargets.cmake:
+
+/usr/share/cmake-4.2/Modules/CMakeLanguageInformation.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Gui/Qt6GuiTargets.cmake:
 
@@ -2505,6 +2489,8 @@ CMakeFiles/4.2.3/CMakeSystem.cmake:
 
 /usr/include/x86_64-linux-gnu/c++/15/bits/atomic_word.h:
 
+/usr/include/x86_64-linux-gnu/qt6/QtCore/QVector:
+
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Concurrent/Qt6ConcurrentConfig.cmake:
 
 /usr/include/c++/15/bits/enable_special_members.h:
@@ -2723,6 +2709,8 @@ CMakeFiles/4.2.3/CMakeSystem.cmake:
 
 /usr/include/c++/15/pstl/execution_defs.h:
 
+/usr/include/x86_64-linux-gnu/qt6/QtCore/QVariant:
+
 /usr/include/c++/15/pstl/glue_memory_defs.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/avxvnniintrin.h:
@@ -2793,10 +2781,6 @@ CMakeFiles/GrahamParallel.dir/main.cpp.o:
 
 /usr/include/c++/15/tr1/special_function_util.h:
 
-/usr/share/cmake-4.2/Modules/CMakeLanguageInformation.cmake:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/QSet:
-
 /usr/include/x86_64-linux-gnu/bits/iscanonical.h:
 
 /usr/include/c++/15/tuple:
@@ -2840,8 +2824,6 @@ CMakeFiles/GrahamParallel.dir/main.cpp.o:
 /usr/include/c++/15/bits/locale_classes.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__FILE.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/QPair:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/avxvnniint8intrin.h:
 
@@ -3130,3 +3112,9 @@ CMakeFiles/GrahamParallel.dir/main.cpp.o:
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicTargetHelpers.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QStringList:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/QThread:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectcleanuphandler.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/QtCore:

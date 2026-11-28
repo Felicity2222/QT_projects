@@ -2,105 +2,83 @@
 #include <QWidget>
 #include <QPainter>
 #include <QThread>
-#include <QtConcurrent/QtConcurrent>
+#include <QtConcurrent>
 #include <QFuture>
 #include <QRandomGenerator>
 #include <QVector>
 #include <QPointF>
-#include <QSet>
-#include <QPair>
-#include <QDateTime>
-#include <QElapsedTimer>
 #include <QDebug>
+#include <QElapsedTimer>
 #include <QPolygonF>
-#include <QLineF>
 #include <algorithm>
 #include <numeric>
+#include <QMutex>
 
 struct Point {
     double x, y;
 };
 
-// ---------------------- Геометрия ----------------------
 static inline double cross(const Point& O, const Point& A, const Point& B) {
     return (A.x - O.x) * (B.y - O.y) - (A.y - O.y) * (B.x - O.x);
 }
 
-// ---------------------- Последовательная оболочка (Эндрю) ----------------------
+static bool comparePoints(const Point& a, const Point& b) {
+    return a.x < b.x || (a.x == b.x && a.y < b.y);
+}
+
 static QVector<Point> buildHullSequential(QVector<Point> pts) {
     if (pts.size() < 3) return pts;
-
-    std::sort(pts.begin(), pts.end(), [](const Point& a, const Point& b) {
-        return a.x < b.x || (a.x == b.x && a.y < b.y);
-    });
+    std::sort(pts.begin(), pts.end(), comparePoints);
 
     QVector<Point> hull;
-    hull.reserve(pts.size() * 2);
 
-    // нижняя цепочка
     for (const Point& p : pts) {
-        while (hull.size() >= 2 &&
-               cross(hull[hull.size() - 2], hull[hull.size() - 1], p) <= 0)
+        while (hull.size() >= 2 && cross(hull[hull.size() - 2], hull[hull.size() - 1], p) <= 0)
             hull.pop_back();
         hull.push_back(p);
     }
 
-    // верхняя цепочка
     int lowerSize = hull.size();
     for (int i = pts.size() - 2; i >= 0; --i) {
-        const Point& p = pts[i];
-        while (hull.size() > lowerSize &&
-               cross(hull[hull.size() - 2], hull[hull.size() - 1], p) <= 0)
+        while (hull.size() > lowerSize && cross(hull[hull.size() - 2], hull[hull.size() - 1], pts[i]) <= 0)
             hull.pop_back();
-        hull.push_back(p);
+        hull.push_back(pts[i]);
     }
-
-    hull.pop_back(); // последняя = первой
+    hull.pop_back();
     return hull;
 }
 
-// ---------------------- Параллельный вариант ----------------------
 static QVector<Point> buildHullParallel(QVector<Point> pts) {
-    if (pts.size() < 1000)
-        return buildHullSequential(std::move(pts));
+    if (pts.size() < 100) return buildHullSequential(pts);
 
-    const int blockCount = QThread::idealThreadCount();
-    const int blockSize  = (pts.size() + blockCount - 1) / blockCount;
+    int threads = QThread::idealThreadCount();
+    int chunkSize = (pts.size() + threads - 1) / threads;
 
-    QVector<QVector<Point>> blocks;
-    blocks.reserve(blockCount);
-    for (int i = 0; i < blockCount; ++i) {
-        int from = i * blockSize;
-        int to   = std::min<int>(pts.size(), from + blockSize);
-        if (from >= to) break;
-        blocks.push_back(pts.mid(from, to - from));
+    QVector<QVector<Point>> chunks;
+    for (int i = 0; i < pts.size(); i += chunkSize) {
+        chunks.append(pts.mid(i, chunkSize));
     }
 
-    QVector<QVector<Point>> localHulls(blocks.size());
-
-    QVector<int> indices(blocks.size());
+    QVector<QVector<Point>> localHulls(chunks.size());
+    QVector<int> indices(chunks.size());
     std::iota(indices.begin(), indices.end(), 0);
 
-    QFuture<void> fut = QtConcurrent::map(indices, [&](int i) {
-        localHulls[i] = buildHullSequential(blocks[i]);
+    QtConcurrent::blockingMap(indices, [&](int i) {
+        localHulls[i] = buildHullSequential(chunks[i]);
     });
-    fut.waitForFinished();
 
-    QVector<Point> merged;
-    int total = 0;
-    for (const auto& h : localHulls) total += h.size();
-    merged.reserve(total);
-    for (const auto& h : localHulls)
-        merged.append(h);
+    QVector<Point> allHullPoints;
+    for (const auto& h : localHulls) {
+        allHullPoints.append(h);
+    }
 
-    return buildHullSequential(std::move(merged));
+    return buildHullSequential(allHullPoints);
 }
 
-// ---------------------- Виджет ----------------------
 class HullWidget : public QWidget {
 public:
-    HullWidget(QVector<Point> pts, QVector<Point> hull)
-        : m_pts(std::move(pts)), m_hull(std::move(hull)) {}
+    HullWidget(QVector<Point> pts, QVector<Point> hull, qint64 time)
+        : m_pts(pts), m_hull(hull), m_time(time) {}
 
 protected:
     void paintEvent(QPaintEvent*) override {
@@ -108,84 +86,55 @@ protected:
         p.setRenderHint(QPainter::Antialiasing);
         p.fillRect(rect(), Qt::white);
 
-        // --- оболочка: заливка + линии по контуру ---
         if (m_hull.size() >= 3) {
             QPolygonF poly;
-            poly.reserve(m_hull.size() + 1);
-            for (const Point& pt : m_hull)
-                poly << QPointF(pt.x, pt.y);
-
-            // зелёная заливка
-            p.setBrush(QColor(0, 200, 0, 160));
-            p.setPen(Qt::NoPen);
+            for (const Point& pt : m_hull) poly << QPointF(pt.x, pt.y);
+            p.setBrush(QColor(0, 200, 0, 100));
+            p.setPen(QPen(Qt::darkGreen, 2));
             p.drawPolygon(poly);
-
-            // зелёный контур (линии между вершинами, контур замкнут)
-            QPen pen(QColor(0, 120, 0));
-            pen.setWidthF(2.0);
-            pen.setJoinStyle(Qt::RoundJoin);
-            pen.setCapStyle(Qt::RoundCap);
-            p.setPen(pen);
-            p.setBrush(Qt::NoBrush);
-
-            QPolygonF closed = poly;
-            if (!closed.isEmpty())
-                closed << closed.first(); // замыкаем: последняя -> первая
-
-            p.drawPolyline(closed);
         }
 
-        // множество вершин оболочки
-        QSet<QPair<int, int>> hullSet;
-        hullSet.reserve(m_hull.size());
-        for (const Point& pt : m_hull)
-            hullSet.insert({int(pt.x * 1000), int(pt.y * 1000)});
-
-        // красные точки — все, что не попали в оболочку
         p.setPen(Qt::NoPen);
-        p.setBrush(Qt::red);
         for (const Point& pt : m_pts) {
-            if (!hullSet.contains({int(pt.x * 1000), int(pt.y * 1000)}))
-                p.drawEllipse(QPointF(pt.x, pt.y), 1.2, 1.2);
+            p.setBrush(Qt::red);
+            p.drawEllipse(QPointF(pt.x, pt.y), 2, 2);
         }
 
-        // синие вершины оболочки
-        p.setBrush(Qt::blue);
-        for (const Point& pt : m_hull)
-            p.drawEllipse(QPointF(pt.x, pt.y), 3, 3);
+        p.setPen(Qt::black);
+        p.setFont(QFont("Arial", 12, QFont::Bold));
+        p.drawText(10, 30, QString("Точек: %1 | Время: %2 мс | Вершин: %3")
+                               .arg(m_pts.size()).arg(m_time).arg(m_hull.size()));
     }
 
 private:
     QVector<Point> m_pts;
     QVector<Point> m_hull;
+    qint64 m_time;
 };
 
-// ---------------------- main ----------------------
 int main(int argc, char** argv) {
     QApplication app(argc, argv);
 
+    const int N = 500;
     const int W = 1000, H = 800;
-    const int N = 10000;
-
-    QRandomGenerator rng(QDateTime::currentMSecsSinceEpoch());
 
     QVector<Point> pts;
     pts.reserve(N);
     for (int i = 0; i < N; ++i) {
-        pts.push_back({ double(rng.bounded(10, W - 10)),
-                       double(rng.bounded(10, H - 10)) });
+        pts.append({ double(QRandomGenerator::global()->bounded(10, W - 10)),
+                    double(QRandomGenerator::global()->bounded(10, H - 10)) });
     }
 
-    QElapsedTimer t;
-    t.start();
+    QElapsedTimer timer;
+    timer.start();
     QVector<Point> hull = buildHullParallel(pts);
-    qDebug("Hull: %d points, time: %lld ms",
-           hull.size(), t.elapsed());
+    qint64 elapsed = timer.elapsed();
 
-    HullWidget w(pts, hull);
+    qDebug() << "Многопоточчный Грэхем:" << elapsed << "мс, вершин:" << hull.size();
+
+    HullWidget w(pts, hull, elapsed);
     w.resize(W, H);
-    w.setWindowTitle(QStringLiteral("Graham hull (parallel) — %1 pts, hull %2")
-                         .arg(N).arg(hull.size()));
+    w.setWindowTitle("Многопоточчный Грэхем (500 точек)");
     w.show();
 
     return app.exec();

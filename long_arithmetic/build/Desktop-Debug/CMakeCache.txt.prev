@@ -191,7 +191,7 @@ CMAKE_PROJECT_HOMEPAGE_URL:STATIC=
 CMAKE_PROJECT_INCLUDE_BEFORE:FILEPATH=/home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/.qtc/package-manager/auto-setup.cmake
 
 //Value Computed by CMake
-CMAKE_PROJECT_NAME:STATIC=long_arithmetic
+CMAKE_PROJECT_NAME:STATIC=PredicateRotation
 
 //Value Computed by CMake
 CMAKE_PROJECT_SPDX_LICENSE:STATIC=
@@ -314,6 +314,15 @@ OPENGL_opengl_LIBRARY:FILEPATH=/usr/lib/x86_64-linux-gnu/libOpenGL.so
 
 //Path to a file.
 OPENGL_xmesa_INCLUDE_DIR:PATH=OPENGL_xmesa_INCLUDE_DIR-NOTFOUND
+
+//Value Computed by CMake
+PredicateRotation_BINARY_DIR:STATIC=/home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug
+
+//Value Computed by CMake
+PredicateRotation_IS_TOP_LEVEL:STATIC=ON
+
+//Value Computed by CMake
+PredicateRotation_SOURCE_DIR:STATIC=/home/vboxuser/comp_geom/long_arithmetic
 
 //Additional directories where find(Qt6 ...) host Qt components
 // are searched

@@ -1,0 +1,2 @@
+/bin/ar qc libTileMapCore.a CMakeFiles/TileMapCore.dir/TileMapCore_autogen/mocs_compilation.cpp.o CMakeFiles/TileMapCore.dir/src/core/TileId.cpp.o CMakeFiles/TileMapCore.dir/src/core/GeoMath.cpp.o
+/bin/ranlib libTileMapCore.a

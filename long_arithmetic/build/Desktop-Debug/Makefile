@@ -85,51 +85,6 @@ rebuild_cache:
 rebuild_cache/fast: rebuild_cache
 .PHONY : rebuild_cache/fast
 
-# Special rule for the target list_install_components
-list_install_components:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Available install components are: \"Unspecified\""
-.PHONY : list_install_components
-
-# Special rule for the target list_install_components
-list_install_components/fast: list_install_components
-.PHONY : list_install_components/fast
-
-# Special rule for the target install
-install: preinstall
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Install the project..."
-	/usr/bin/cmake -P cmake_install.cmake
-.PHONY : install
-
-# Special rule for the target install
-install/fast: preinstall/fast
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Install the project..."
-	/usr/bin/cmake -P cmake_install.cmake
-.PHONY : install/fast
-
-# Special rule for the target install/local
-install/local: preinstall
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing only the local directory..."
-	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
-.PHONY : install/local
-
-# Special rule for the target install/local
-install/local/fast: preinstall/fast
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing only the local directory..."
-	/usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
-.PHONY : install/local/fast
-
-# Special rule for the target install/strip
-install/strip: preinstall
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing the project stripped..."
-	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
-.PHONY : install/strip
-
-# Special rule for the target install/strip
-install/strip/fast: preinstall/fast
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Installing the project stripped..."
-	/usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
-.PHONY : install/strip/fast
-
 # The main all target
 all: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug/CMakeFiles /home/vboxuser/comp_geom/long_arithmetic/build/Desktop-Debug//CMakeFiles/progress.marks
@@ -162,98 +117,74 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named long_arithmetic
+# Target rules for targets named PredicateRotation
 
 # Build rule for target.
-long_arithmetic: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 long_arithmetic
-.PHONY : long_arithmetic
+PredicateRotation: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 PredicateRotation
+.PHONY : PredicateRotation
 
 # fast build rule for target.
-long_arithmetic/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/build
-.PHONY : long_arithmetic/fast
+PredicateRotation/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation.dir/build.make CMakeFiles/PredicateRotation.dir/build
+.PHONY : PredicateRotation/fast
 
 #=============================================================================
-# Target rules for targets named long_arithmetic_autogen_timestamp_deps
+# Target rules for targets named PredicateRotation_autogen_timestamp_deps
 
 # Build rule for target.
-long_arithmetic_autogen_timestamp_deps: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 long_arithmetic_autogen_timestamp_deps
-.PHONY : long_arithmetic_autogen_timestamp_deps
+PredicateRotation_autogen_timestamp_deps: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 PredicateRotation_autogen_timestamp_deps
+.PHONY : PredicateRotation_autogen_timestamp_deps
 
 # fast build rule for target.
-long_arithmetic_autogen_timestamp_deps/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/build.make CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/build
-.PHONY : long_arithmetic_autogen_timestamp_deps/fast
+PredicateRotation_autogen_timestamp_deps/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/build.make CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/build
+.PHONY : PredicateRotation_autogen_timestamp_deps/fast
 
 #=============================================================================
-# Target rules for targets named long_arithmetic_autogen
+# Target rules for targets named PredicateRotation_autogen
 
 # Build rule for target.
-long_arithmetic_autogen: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 long_arithmetic_autogen
-.PHONY : long_arithmetic_autogen
+PredicateRotation_autogen: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 PredicateRotation_autogen
+.PHONY : PredicateRotation_autogen
 
 # fast build rule for target.
-long_arithmetic_autogen/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic_autogen.dir/build.make CMakeFiles/long_arithmetic_autogen.dir/build
-.PHONY : long_arithmetic_autogen/fast
+PredicateRotation_autogen/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation_autogen.dir/build.make CMakeFiles/PredicateRotation_autogen.dir/build
+.PHONY : PredicateRotation_autogen/fast
 
-bignum.o: bignum.cpp.o
-.PHONY : bignum.o
-
-# target to build an object file
-bignum.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/bignum.cpp.o
-.PHONY : bignum.cpp.o
-
-bignum.i: bignum.cpp.i
-.PHONY : bignum.i
-
-# target to preprocess a source file
-bignum.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/bignum.cpp.i
-.PHONY : bignum.cpp.i
-
-bignum.s: bignum.cpp.s
-.PHONY : bignum.s
-
-# target to generate assembly for a file
-bignum.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/bignum.cpp.s
-.PHONY : bignum.cpp.s
-
-long_arithmetic_autogen/mocs_compilation.o: long_arithmetic_autogen/mocs_compilation.cpp.o
-.PHONY : long_arithmetic_autogen/mocs_compilation.o
+PredicateRotation_autogen/mocs_compilation.o: PredicateRotation_autogen/mocs_compilation.cpp.o
+.PHONY : PredicateRotation_autogen/mocs_compilation.o
 
 # target to build an object file
-long_arithmetic_autogen/mocs_compilation.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/long_arithmetic_autogen/mocs_compilation.cpp.o
-.PHONY : long_arithmetic_autogen/mocs_compilation.cpp.o
+PredicateRotation_autogen/mocs_compilation.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation.dir/build.make CMakeFiles/PredicateRotation.dir/PredicateRotation_autogen/mocs_compilation.cpp.o
+.PHONY : PredicateRotation_autogen/mocs_compilation.cpp.o
 
-long_arithmetic_autogen/mocs_compilation.i: long_arithmetic_autogen/mocs_compilation.cpp.i
-.PHONY : long_arithmetic_autogen/mocs_compilation.i
+PredicateRotation_autogen/mocs_compilation.i: PredicateRotation_autogen/mocs_compilation.cpp.i
+.PHONY : PredicateRotation_autogen/mocs_compilation.i
 
 # target to preprocess a source file
-long_arithmetic_autogen/mocs_compilation.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/long_arithmetic_autogen/mocs_compilation.cpp.i
-.PHONY : long_arithmetic_autogen/mocs_compilation.cpp.i
+PredicateRotation_autogen/mocs_compilation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation.dir/build.make CMakeFiles/PredicateRotation.dir/PredicateRotation_autogen/mocs_compilation.cpp.i
+.PHONY : PredicateRotation_autogen/mocs_compilation.cpp.i
 
-long_arithmetic_autogen/mocs_compilation.s: long_arithmetic_autogen/mocs_compilation.cpp.s
-.PHONY : long_arithmetic_autogen/mocs_compilation.s
+PredicateRotation_autogen/mocs_compilation.s: PredicateRotation_autogen/mocs_compilation.cpp.s
+.PHONY : PredicateRotation_autogen/mocs_compilation.s
 
 # target to generate assembly for a file
-long_arithmetic_autogen/mocs_compilation.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/long_arithmetic_autogen/mocs_compilation.cpp.s
-.PHONY : long_arithmetic_autogen/mocs_compilation.cpp.s
+PredicateRotation_autogen/mocs_compilation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation.dir/build.make CMakeFiles/PredicateRotation.dir/PredicateRotation_autogen/mocs_compilation.cpp.s
+.PHONY : PredicateRotation_autogen/mocs_compilation.cpp.s
 
 main.o: main.cpp.o
 .PHONY : main.o
 
 # target to build an object file
 main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/main.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation.dir/build.make CMakeFiles/PredicateRotation.dir/main.cpp.o
 .PHONY : main.cpp.o
 
 main.i: main.cpp.i
@@ -261,7 +192,7 @@ main.i: main.cpp.i
 
 # target to preprocess a source file
 main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/main.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation.dir/build.make CMakeFiles/PredicateRotation.dir/main.cpp.i
 .PHONY : main.cpp.i
 
 main.s: main.cpp.s
@@ -269,32 +200,8 @@ main.s: main.cpp.s
 
 # target to generate assembly for a file
 main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/main.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/PredicateRotation.dir/build.make CMakeFiles/PredicateRotation.dir/main.cpp.s
 .PHONY : main.cpp.s
-
-mainwindow.o: mainwindow.cpp.o
-.PHONY : mainwindow.o
-
-# target to build an object file
-mainwindow.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/mainwindow.cpp.o
-.PHONY : mainwindow.cpp.o
-
-mainwindow.i: mainwindow.cpp.i
-.PHONY : mainwindow.i
-
-# target to preprocess a source file
-mainwindow.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/mainwindow.cpp.i
-.PHONY : mainwindow.cpp.i
-
-mainwindow.s: mainwindow.cpp.s
-.PHONY : mainwindow.s
-
-# target to generate assembly for a file
-mainwindow.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/long_arithmetic.dir/build.make CMakeFiles/long_arithmetic.dir/mainwindow.cpp.s
-.PHONY : mainwindow.cpp.s
 
 # Help Target
 help:
@@ -303,26 +210,16 @@ help:
 	@echo "... clean"
 	@echo "... depend"
 	@echo "... edit_cache"
-	@echo "... install"
-	@echo "... install/local"
-	@echo "... install/strip"
-	@echo "... list_install_components"
 	@echo "... rebuild_cache"
-	@echo "... long_arithmetic_autogen"
-	@echo "... long_arithmetic_autogen_timestamp_deps"
-	@echo "... long_arithmetic"
-	@echo "... bignum.o"
-	@echo "... bignum.i"
-	@echo "... bignum.s"
-	@echo "... long_arithmetic_autogen/mocs_compilation.o"
-	@echo "... long_arithmetic_autogen/mocs_compilation.i"
-	@echo "... long_arithmetic_autogen/mocs_compilation.s"
+	@echo "... PredicateRotation_autogen"
+	@echo "... PredicateRotation_autogen_timestamp_deps"
+	@echo "... PredicateRotation"
+	@echo "... PredicateRotation_autogen/mocs_compilation.o"
+	@echo "... PredicateRotation_autogen/mocs_compilation.i"
+	@echo "... PredicateRotation_autogen/mocs_compilation.s"
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"
-	@echo "... mainwindow.o"
-	@echo "... mainwindow.i"
-	@echo "... mainwindow.s"
 .PHONY : help
 
 

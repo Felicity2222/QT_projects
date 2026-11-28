@@ -1,0 +1,2 @@
+/bin/ar qc libTileMapUseCases.a CMakeFiles/TileMapUseCases.dir/TileMapUseCases_autogen/mocs_compilation.cpp.o CMakeFiles/TileMapUseCases.dir/src/usecases/CancellationToken.cpp.o CMakeFiles/TileMapUseCases.dir/src/usecases/CalculateVisibleTilesUseCase.cpp.o CMakeFiles/TileMapUseCases.dir/src/usecases/TilePipelineCoordinator.cpp.o CMakeFiles/TileMapUseCases.dir/src/usecases/MarkerSpatialIndex.cpp.o CMakeFiles/TileMapUseCases.dir/src/usecases/MemoryBufferPool.cpp.o
+/bin/ranlib libTileMapUseCases.a

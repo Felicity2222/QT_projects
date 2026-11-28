@@ -9,7 +9,6 @@ Widget::Widget(QWidget *parent)
     setMinimumSize(600, 600);
     setWindowTitle("Пересечение отрезков (Widget)");
 
-    // Начальные координаты
     seg1_start = QPoint(100, 100);
     seg1_end   = QPoint(400, 400);
 
@@ -32,21 +31,18 @@ void Widget::paintEvent(QPaintEvent *event)
 
     bool intersect = areSegmentsIntersecting(seg1_start, seg1_end, seg2_start, seg2_end);
 
-    // Меняем цвет фона
     if (intersect) {
-        painter.fillRect(rect(), QColor(144, 238, 144)); // Зеленый
+        painter.fillRect(rect(), QColor(144, 238, 144));
     } else {
-        painter.fillRect(rect(), QColor(255, 182, 193)); // Красный
+        painter.fillRect(rect(), QColor(255, 182, 193));
     }
 
-    // Рисуем линии
     painter.setPen(QPen(Qt::blue, 4));
     painter.drawLine(seg1_start, seg1_end);
 
     painter.setPen(QPen(Qt::magenta, 4));
     painter.drawLine(seg2_start, seg2_end);
 
-    // Рисуем маркеры концов
     painter.setPen(Qt::NoPen);
     painter.setBrush(Qt::blue);
     painter.drawEllipse(seg1_start, 8, 8);
@@ -111,7 +107,6 @@ bool Widget::areSegmentsIntersecting(QPoint p1, QPoint p2, QPoint p3, QPoint p4)
 
     if (std::abs(r_cross_s) < 1e-9) {
         if (std::abs(qp_cross_r) < 1e-9) {
-            // Коллинеарные отрезки (проверка наложения)
             QPoint min1(std::min(p1.x(), p2.x()), std::min(p1.y(), p2.y()));
             QPoint max1(std::max(p1.x(), p2.x()), std::max(p1.y(), p2.y()));
             QPoint min2(std::min(p3.x(), p4.x()), std::min(p3.y(), p4.y()));

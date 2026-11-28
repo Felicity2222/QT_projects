@@ -1,0 +1,3 @@
+# Hashes of file build rules.
+c60e3df119ea1ea02bfc0103f094928c CMakeFiles/rotation_predicate_autogen
+8e6612c07725b022db5ef1d949de5e0f rotation_predicate_autogen/timestamp

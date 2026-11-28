@@ -532,21 +532,17 @@ CMakeFiles/GrahamParallel.dir/main.cpp.o
  /usr/include/x86_64-linux-gnu/qt6/QtConcurrent/qtconcurrenttask.h
  /usr/include/x86_64-linux-gnu/qt6/QtConcurrent/qtconcurrentthreadengine.h
  /usr/include/x86_64-linux-gnu/qt6/QtConcurrent/qtconcurrentversion.h
- /usr/include/x86_64-linux-gnu/qt6/QtCore/QDateTime
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QDeadlineTimer
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QDebug
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QElapsedTimer
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QFuture
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QHash
- /usr/include/x86_64-linux-gnu/qt6/QtCore/QLineF
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QList
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QMap
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QMutex
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QObject
- /usr/include/x86_64-linux-gnu/qt6/QtCore/QPair
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QPointF
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QRandomGenerator
- /usr/include/x86_64-linux-gnu/qt6/QtCore/QSet
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QString
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QStringList
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QThread

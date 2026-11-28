@@ -174,7 +174,7 @@ set(CMAKE_MAKEFILE_OUTPUTS
 
 # Byproducts of CMake generate step:
 set(CMAKE_MAKEFILE_PRODUCTS
-  "CMakeFiles/long_arithmetic_autogen.dir/AutogenInfo.json"
+  "CMakeFiles/PredicateRotation_autogen.dir/AutogenInfo.json"
   ".qt/QtDeploySupport.cmake"
   ".qt/QtDeployTargets.cmake"
   "CMakeFiles/CMakeDirectoryInformation.cmake"
@@ -182,7 +182,7 @@ set(CMAKE_MAKEFILE_PRODUCTS
 
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
-  "CMakeFiles/long_arithmetic.dir/DependInfo.cmake"
-  "CMakeFiles/long_arithmetic_autogen_timestamp_deps.dir/DependInfo.cmake"
-  "CMakeFiles/long_arithmetic_autogen.dir/DependInfo.cmake"
+  "CMakeFiles/PredicateRotation.dir/DependInfo.cmake"
+  "CMakeFiles/PredicateRotation_autogen_timestamp_deps.dir/DependInfo.cmake"
+  "CMakeFiles/PredicateRotation_autogen.dir/DependInfo.cmake"
   )

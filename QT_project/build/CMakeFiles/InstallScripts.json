@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/vboxuser/share/QT_project/QT_project/build/cmake_install.cmake",
+		"/home/vboxuser/share/QT_project/QT_project/build/tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
